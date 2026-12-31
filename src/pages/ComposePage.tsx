@@ -30,7 +30,8 @@ import {
   Table, TableToolbar, TableProperties, TableCellProperties, TableColumnResize,
   SpecialCharacters, SpecialCharactersEssentials, SpecialCharactersText, Emoji,
   Heading, Mention,
-  WordCount
+  WordCount,
+  type EditorConfig
 } from 'ckeditor5';
 // Self-hosted emoji database (CSP-safe; avoids the default cdn.ckeditor.com fetch)
 import emojiDefinitionsUrl from '@/assets/emoji-en.json?url';
@@ -374,9 +375,26 @@ const ComposePage: React.FC = () => {
     const host = editorHostRef.current;
     if (!host) return;
     let cancelled = false;
+    const stopEditorErrorHandler = ClassicEditor.onEditorError(({ error, source }) => {
+      const editor = editorRef.current;
+      if (!editor || source !== editor) return;
+
+      try {
+        const recoverableContent = editor.getData();
+        latestContentRef.current = recoverableContent;
+        setContent(recoverableContent);
+      } catch {
+        // Preserve the last content snapshot if the failed editor cannot serialize.
+      }
+
+      editor.enableReadOnlyMode('runtime-error');
+      console.error('CKEditor runtime error:', error);
+      toast.error('The editor encountered an error. Editing has been paused; copy or save your message before continuing.');
+    });
+
     host.innerHTML = '';
 
-    const config: Record<string, unknown> = {
+    const config: EditorConfig = {
       licenseKey: 'GPL',
       plugins: [
         Essentials, Paragraph, Autoformat, PasteFromOffice,
@@ -441,7 +459,7 @@ const ComposePage: React.FC = () => {
       }
     };
 
-    ClassicEditor.create(host, config)
+    ClassicEditor.create({ ...config, attachTo: host })
       .then((editor) => {
         if (cancelled) {
           editor.destroy().catch(() => {});
@@ -481,6 +499,7 @@ const ComposePage: React.FC = () => {
 
     return () => {
       cancelled = true;
+      stopEditorErrorHandler();
       const inst = editorRef.current;
       if (inst) {
         editorRef.current = null;

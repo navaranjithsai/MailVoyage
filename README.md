@@ -60,8 +60,8 @@ The README is the quick-start overview. The Wiki is the source for deeper and co
 - **Account Security**: Two-factor authentication, recovery codes, and password change in Settings.
 
 ## Tech Stack
-- **Frontend**: React 19, TypeScript 5.9, TailwindCSS, Framer Motion, Dexie v4 (IndexedDB)
-- **Backend**: Node.js 20+, Express 5, PostgreSQL, Knex migrations
+- **Frontend**: React 19, TypeScript 6, TailwindCSS 4, Motion, Dexie v4 (IndexedDB)
+- **Backend**: Node.js 22.22+, Express 5, PostgreSQL, Knex migrations
 - **Email Protocols**: IMAP (ImapFlow), POP3 (node-pop3), SMTP (Nodemailer)
 - **Validation**: Zod 4 for schema validation
 - **Real-time**: WebSocket (ws) for live sync

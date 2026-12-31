@@ -6,7 +6,6 @@
     "outDir": "./dist", // Output directory for compiled JS
     "rootDir": "./src", // Source directory
     "strict": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true // Allow importing JSON files

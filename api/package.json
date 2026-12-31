@@ -1,11 +1,11 @@
 {
   "name": "mailvoyage-api",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "description": "Backend API for MailVoyage - Email client REST API with WebSocket support",
   "main": "dist/index.js",
   "type": "module",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "build": "tsc && npm run migrate:latest",
@@ -25,14 +25,14 @@
     "test:phase5": "vitest run --config vitest.config.ts tests/phase5 --passWithNoTests",
     "test:phase6": "vitest run --config vitest.config.ts tests/phase6 --passWithNoTests",
     "test:phase7": "vitest run --config vitest.config.ts tests/phase7 --passWithNoTests",
-    "test:clean": "rimraf coverage .vitest",
-    "knex": "cross-env NODE_ENV=development NODE_OPTIONS=\"--loader ts-node/esm\" knex --knexfile knexfile.ts",
+    "test:clean": "node -e \"const fs=require('node:fs'); for (const p of ['coverage','.vitest']) fs.rmSync(p,{recursive:true,force:true});\"",
+    "knex": "cross-env NODE_ENV=development NODE_OPTIONS=\"--import=tsx\" knex --knexfile knexfile.ts",
     "migrate:make": "npm run knex -- migrate:make -x ts",
     "migrate:latest": "npm run knex -- migrate:latest",
     "migrate:rollback": "npm run knex -- migrate:rollback",
     "seed:make": "npm run knex -- seed:make -x ts",
     "seed:run": "npm run knex -- seed:run",
-    "clean": "rimraf dist"
+    "clean": "node -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true});\""
   },
   "keywords": [],
   "author": "",
@@ -46,14 +46,14 @@
     "dotenv": "^18.0.5",
     "dotenv-safe": "^9.1.0",
     "express": "^5.2.1",
-    "helmet": "^8.0.0",
+    "helmet": "^9.0.0",
     "imapflow": "^2.2.5",
     "jsonwebtoken": "^9.0.2",
     "knex": "^3.1.0",
     "mailparser": "^3.9.36",
     "morgan": "^1.10.0",
     "node-pop3": "^0.15.3",
-    "nodemailer": "^10.0.15",
+    "nodemailer": "^11.4.0",
     "pg": "^8.22.0",
     "qrcode": "^1.5.4",
     "winston": "^3.19.0",
@@ -79,8 +79,7 @@
     "@types/ws": "^8.18.1",
     "@vitest/coverage-v8": "^5.0.3",
     "supertest": "^7.3.1",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.2",
     "vitest": "^5.0.3"
   },
